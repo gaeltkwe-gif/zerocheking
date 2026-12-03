@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Pega un SMS, WhatsApp o correo sospechoso y ZeroCheking te dice qué tan riesgoso es y por qué.">
+  <meta name="theme-color" content="#050f24">
+  <title>ZeroCheking | Detector de SMS fraudulentos</title>
+  <link rel="icon" href="logo.jpg">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#verificar">Ir al verificador</a>
+
+  <header class="container site-header">
+    <strong>ZeroCheking</strong>
+    <a href="#verificar">Verificar ahora</a>
+  </header>
+
+  <main class="container">
+    <!-- Portada -->
+    <div class="hero">
+      <img class="hero__logo" src="logo.jpg" width="900" height="600"
+           alt="Logo de ZeroCheking: burbuja de SMS con escudo y palomita de verificación">
+      <h1>¿Te llegó un mensaje raro? No des clic. Primero verifícalo.</h1>
+      <p class="lead">Pega el mensaje o el enlace y te decimos qué tan riesgoso es y por qué.</p>
+    </div>
+
+    <!-- Verificador -->
+    <section id="verificar" class="section section--tight" aria-labelledby="verificar-titulo">
+      <div class="checker">
+        <h2 id="verificar-titulo">Verifica un mensaje</h2>
+        <label class="lead lead--block" for="msg">Pega aquí el SMS, WhatsApp o correo (con su enlace, si lo tiene):</label>
+        <textarea id="msg" maxlength="5000" spellcheck="false" autocomplete="off"
+                  placeholder="Ejemplo: BBVA: tu cuenta fue bloqueada. Ingresa hoy a http://bbva-seguro.xyz y confirma tu NIP"></textarea>
+
+        <div class="actions">
+          <button type="button" class="btn" id="analyze">Analizar mensaje</button>
+          <button type="button" class="btn btn--ghost" id="clear">Limpiar</button>
+        </div>
+
+        <div class="actions" role="group" aria-label="Ejemplos para probar">
+          <span class="note">Prueba un ejemplo:</span>
+          <button type="button" class="btn btn--ghost" data-example="0">Banco bloqueado</button>
+          <button type="button" class="btn btn--ghost" data-example="1">Paquete retenido</button>
+          <button type="button" class="btn btn--ghost" data-example="2">Beca falsa</button>
+          <button type="button" class="btn btn--ghost" data-example="3">Mensaje normal</button>
+        </div>
+        <p class="note">🔒 No guardamos tus mensajes. El análisis ocurre en tu dispositivo y se borra al cerrar la página.</p>
+
+        <!-- Resultado (se llena desde script.js) -->
+        <div id="result" class="result" hidden aria-live="polite" tabindex="-1">
+          <div class="result__head">
+            <div class="ring" id="ring"><span id="score">0</span></div>
+            <div>
+              <p class="result__level" id="level"></p>
+              <p class="lead result__summary" id="summary"></p>
+            </div>
+          </div>
+          <ul class="signals" id="signals"></ul>
+          <div class="advice" id="advice"></div>
+        </div>
+        <noscript><p class="note">Esta herramienta necesita JavaScript activado para analizar mensajes.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="problema-titulo">
+      <h2 id="problema-titulo">El problema</h2>
+      <p class="lead lead--wide">En México las estafas llegan por WhatsApp, SMS y correo. Mensajes como “se bloqueó tu cuenta”, “tu paquete está retenido” o “te ganaste una beca” buscan que des clic y entregues tus datos. Los más afectados son estudiantes de bachillerato, familias y adultos mayores.</p>
+    </section>
+
+    <section class="section" aria-labelledby="funciona-titulo">
+      <h2 id="funciona-titulo">Cómo funciona</h2>
+      <ol class="steps">
+        <li><b>Pegas el mensaje.</b> No necesitas instalar nada.</li>
+        <li><b>El sistema analiza el texto y el enlace</b> en español de México.</li>
+        <li><b>Clasifica el riesgo:</b> bajo, medio, alto o crítico.</li>
+        <li><b>Te explica las señales</b> que encontró, para que aprendas a reconocerlas.</li>
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="senales-titulo">
+      <h2 id="senales-titulo">Señales que detecta</h2>
+      <div class="grid">
+        <article class="card"><h3>Urgencia falsa</h3><p>“Hoy mismo”, “última hora”, “se cancelará tu cuenta”.</p></article>
+        <article class="card"><h3>Dominios parecidos a bancos</h3><p>Enlaces como bbva-seguro.xyz que imitan a instituciones reales.</p></article>
+        <article class="card"><h3>Solicitud de datos</h3><p>Contraseña, NIP, CVV o código SMS. Nadie legítimo te los pide por mensaje.</p></article>
+        <article class="card"><h3>Enlaces acortados</h3><p>bit.ly, tinyurl y similares ocultan el destino real.</p></article>
+        <article class="card"><h3>Premios y paquetes falsos</h3><p>“Ganaste una beca”, “tu envío está retenido”.</p></article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="ti-titulo">
+      <h2 id="ti-titulo">Hecho para ti</h2>
+      <div class="grid">
+        <article class="card"><h3>Desde cualquier dispositivo</h3><p>Celular o computadora, directo en el navegador.</p></article>
+        <article class="card"><h3>Sin instalar nada</h3><p>Abre la página y pega tu mensaje.</p></article>
+        <article class="card"><h3>No guarda tus mensajes</h3><p>Tu texto no se almacena ni se envía a ningún servidor.</p></article>
+        <article class="card"><h3>Para estudiantes, familias y adultos mayores</h3><p>Explicaciones claras, sin tecnicismos.</p></article>
+      </div>
+    </section>
+
+    <p class="slogan">Antes de dar clic, piensa. Verifica. Protégete.</p>
+
+    <section class="section section--flush" aria-labelledby="objetivo-titulo">
+      <h2 id="objetivo-titulo">Objetivo del proyecto</h2>
+      <p class="lead lead--wide">Prototipo de software que analiza mensajes y enlaces en español de México, clasifica su nivel de riesgo de fraude mediante aprendizaje automático y explica las señales sospechosas, para prevenir estafas digitales y fomentar la educación en ciberseguridad.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">ZeroCheking · Detector de SMS fraudulentos · Prototipo educativo. Ante la duda, llama al número oficial de tu banco.</div>
+  </footer>
+</body>
+</html>
